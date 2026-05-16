@@ -1,0 +1,237 @@
+:root {
+    --primary-blue: #2c3e50;
+    --accent-blue: #3498db;
+    --light-bg: #f4f7f6;
+    --white: #ffffff;
+    --text-dark: #333;
+    --glass: rgba(255, 255, 255, 0.9);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Home Page Layout */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    padding: 50px 0;
+}
+
+.intro-section { flex: 1; }
+.image-section { flex: 1; text-align: center; }
+.image-section img { width: 100%; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+/* Buttons */
+.btn-nav {
+    display: block;
+    width: 200px;
+    margin: 30px auto;
+    padding: 15px;
+    background-color: var(--accent-blue);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-nav:hover { background-color: var(--primary-blue); }
+
+/* Creators Section */
+.creators {
+    margin-top: 50px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+}
+
+/* Form Styling */
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.input-group { margin-bottom: 20px; }
+.input-group label { display: block; margin-bottom: 8px; font-weight: 600; }
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.upload-box {
+    border: 2px dashed var(--accent-blue);
+    padding: 30px;
+    text-align: center;
+    background: #eef7fe;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+/* Result Page */
+.patient-header {
+    background: var(--primary-blue);
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.analysis-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-top: 5px solid var(--accent-blue);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.xai-box {
+    background: #fffbe6;
+    border: 1px solid #ffe58f;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 0.9em;
+}
+
+/* General Reset */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    color: #333;
+}
+
+/* Header Styling */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-left {
+    flex: 1; /* Pushes the logo to the center */
+}
+
+.header-logo {
+    flex: 1;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #2c3e50;
+    letter-spacing: -1px;
+}
+
+.header-nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.header-nav a:hover {
+    color: #007bff;
+}
+
+/* Layout Container */
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Hero Section */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.intro-section { flex: 1; }
+.image-section { flex: 1; }
+
+.image-section img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Buttons */
+.action-area {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.btn-nav {
+    background-color: #007bff;
+    color: white;
+    padding: 15px 35px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.btn-nav:hover {
+    transform: translateY(-3px);
+    background-color: #0056b3;
+}
+
+/* Creators Section */
+.creators {
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #ddd;
+    padding-top: 30px;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.creator-card {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9rem;
+}
+
+.creator-card strong {
+    font-size: 1.1rem;
+    color: #2c3e50;
+}

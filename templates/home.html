@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>NeuroScan - Brain Tumor Analysis</title>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-left"></div> <div class="header-logo">
+            NeuroScan
+        </div>
+
+        <nav class="header-nav">
+            <a href="/">Home</a>
+            <a href="{{ url_for('input_page') }}">Diagnosis</a>
+            <a href="#creators">Creators</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="intro-section">
+                <h1>Understanding Brain Tumors</h1>
+                <p>Brain tumors are complex growths of abnormal cells in the brain. Early detection through MRI and CT imaging is critical for effective treatment planning. Our AI-driven system helps analyze scans with explainable results.</p>
+                <ul class="features-list">
+                    <li>High-precision MRI Analysis</li>
+                    <li>Detailed CT Scan Evaluation</li>
+                    <li>Clinical Report Insights</li>
+                </ul>
+            </div>
+            <div class="image-section">
+                <img src="static/Images/Brain-Tumor.jpg" alt="Brain Scan Illustration">
+            </div>
+        </section>
+
+        <div class="action-area">
+            <a href="{{ url_for('input_page') }}" class="btn-nav">Start Diagnosis</a>
+        </div>
+
+        <div class="creators" id="creators">
+            <div class="creator-card">
+                <strong>Dr. Fathimabi Shaik</strong>
+                <span>Assistant Professor, ACSE</span>
+                <span>Vignan University</span>
+            </div>
+            <div class="creator-card">
+                <strong>Perni Vijaya Raghava</strong>
+                <span>221FA1025, ACSE</span>
+                <span>Vignan University</span>
+            </div>
+            <div class="creator-card">
+                <strong>Paruchuru Tarun</strong>
+                <span>221FA1048, ACSE</span>
+                <span>Vignan University</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

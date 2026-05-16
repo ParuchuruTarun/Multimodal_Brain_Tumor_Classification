@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Patient Input - NeuroScan</title>
+</head>
+<body>
+
+<div class="container">
+    <h2>Patient Data Entry</h2>
+
+    <!-- IMPORTANT: enctype required for file upload -->
+    <form action="{{ url_for('prediction') }}" 
+          method="POST" 
+          enctype="multipart/form-data" 
+          class="form-card">
+
+        <!-- Patient Name -->
+        <div class="input-group">
+            <label>Patient Name</label>
+            <input type="text" name="name" placeholder="Enter full name" required>
+        </div>
+
+        <!-- Age & Gender -->
+        <div style="display: flex; gap: 20px;">
+            <div class="input-group" style="flex: 1;">
+                <label>Age</label>
+                <input type="number" name="age" required>
+            </div>
+
+            <div class="input-group" style="flex: 1;">
+                <label>Gender</label>
+                <select name="gender" style="width:100%; padding:10px; border-radius:5px; border:1px solid #ddd;" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- MRI Upload -->
+        <div class="input-group">
+            <label>Upload MRI Scan</label>
+            <div class="upload-box">
+                <input type="file" name="mri" accept="image/*" required>
+                <p>Drag & Drop or Click to Upload MRI</p>
+            </div>
+        </div>
+
+        <!-- CT Upload -->
+        <div class="input-group">
+            <label>Upload CT Scan</label>
+            <div class="upload-box">
+                <input type="file" name="ct" accept="image/*" required>
+                <p>Drag & Drop or Click to Upload CT</p>
+            </div>
+        </div>
+
+        <!-- Clinical Notes -->
+        <div class="input-group">
+            <label>Clinical Notes</label>
+            <textarea name="report" rows="10" 
+                      placeholder="Enter findings or patient history..." 
+                      required></textarea>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-nav" 
+                style="border:none; cursor:pointer;">
+            Generate Result
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>

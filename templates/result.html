@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Analysis Result - NeuroScan</title>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Patient Header -->
+    <div class="patient-header">
+        <h2>Patient: {{ name }}</h2>
+        <p>Age: {{ age }} | Gender: {{ gender }}</p>
+    </div>
+
+    <div class="result-grid">
+
+        <!-- MRI Section -->
+        <section class="analysis-card">
+            <h3>MRI Analysis</h3>
+
+            <img src="{{ url_for('static', filename='uploads/' + mri_filename) }}" 
+                 alt="MRI Input"
+                 style="width:100%; margin-bottom:10px;">
+
+            <p>
+                <strong>Prediction:</strong>
+                <span style="color: red;">{{ mri_prediction }}</span>
+            </p>
+
+            {% if mri_gradcam %}
+            <div class="xai-box">
+                <strong>Grad-CAM Explanation:</strong><br>
+                <img src="{{ url_for('static', filename='xai/' + mri_gradcam) }}"
+                     style="width:100%; margin-top:10px;">
+            </div>
+            {% endif %}
+        </section>
+
+
+        <!-- CT Section -->
+        <section class="analysis-card">
+            <h3>CT Analysis</h3>
+
+            <img src="{{ url_for('static', filename='uploads/' + ct_filename) }}"
+                 alt="CT Input"
+                 style="width:100%; margin-bottom:10px;">
+
+            <p>
+                <strong>Prediction:</strong>
+                {{ ct_prediction }}
+            </p>
+
+            {% if ct_gradcam %}
+            <div class="xai-box">
+                <strong>Grad-CAM Explanation:</strong><br>
+                <img src="{{ url_for('static', filename='xai/' + ct_gradcam) }}"
+                     style="width:100%; margin-top:10px;">
+            </div>
+            {% endif %}
+        </section>
+
+
+        <!-- Clinical Report Section -->
+        <section class="analysis-card">
+            <h3>Clinical Report Analysis</h3>
+
+            <div style="font-style: italic; margin-bottom: 10px; background: #eee; padding: 10px;">
+                {{ report }}
+            </div>
+
+            <p>
+                <strong>Prediction:</strong> {{ report_prediction }}
+            </p>
+
+            {% if report_lime %}
+            <div class="xai-box">
+                <strong>LIME Explanation:</strong><br>
+                <iframe src="{{ url_for('static', filename='xai/' + report_lime) }}"
+                        width="100%" height="600"
+                        style="margin-top:10px; border:1px solid #ccc;">
+                </iframe>
+            </div>
+            {% endif %}
+        </section>
+
+    </div>
+
+    <div style="margin-top:20px; text-align:center;">
+        <button onclick="printReport()" class="btn-nav">
+            Download / Print Report
+        </button>
+    </div>
+
+    <a href="{{ url_for('home') }}" class="btn-nav">Back to Home</a>
+
+    </div>
+
+    <script>
+    function printReport() {
+        window.print();
+    }
+    </script>
+
+</body>
+</html>

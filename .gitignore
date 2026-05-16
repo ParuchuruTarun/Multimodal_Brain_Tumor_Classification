@@ -1,0 +1,23 @@
+# Virtual Environment
+env/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large model files
+*.keras
+*.h5
+*.pt
+*.pth
+*.safetensors
+
+# TensorFlow/PyTorch files
+*.dll
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
